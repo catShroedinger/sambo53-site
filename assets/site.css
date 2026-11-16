@@ -99,6 +99,10 @@ h3{font-size:24px;line-height:1.15;font-weight:700}
 /* календарь: место и прошедшие */
 .crow .place{margin-top:6px;font-size:14px;color:rgba(255,255,255,.55)}
 .crow.past{opacity:.45}
+/* календарь на главной: все события года прошли, следующего ещё нет */
+.cal-note{padding:26px 0;border-bottom:1px solid rgba(255,255,255,.3);font:500 16px/1.55 Manrope,sans-serif;color:rgba(255,255,255,.72)}
+.cal-note b{display:block;margin-bottom:8px;font:600 13px/1.4 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-text)}
+.cal-note a{color:#fff;border-bottom:1px solid var(--gold)}
 .cal-lg .crow .place{color:var(--muted)}
 .cal-lg .crow.past{opacity:.5}
 /* клубы */
@@ -200,7 +204,7 @@ footer a:hover{color:#fff}
   .hero .photo{order:10;position:relative;width:auto;height:320px;margin:32px calc(-1*var(--pad)) 0;clip-path:polygon(0 32px,100% 0,100% 100%,0 100%)}
   .hero .photo .line{left:-20px;top:55%}
   .hero-text{padding:36px 0 0;gap:20px}
-  .hero h1{font-size:42px;line-height:1}
+  .hero h1{font-size:min(42px,calc((100vw - 2*var(--pad))/9.8));line-height:1}  /* «Новгородской» целиком помещается в ширину экрана */
   .hero p{font-size:16px}
   .hero-btns{flex-direction:column;gap:10px}
   .hero-nums{gap:28px;padding:36px 0 0}
@@ -234,7 +238,7 @@ footer a:hover{color:#fff}
   #coaches{padding:56px var(--pad) 48px}
   .coaches-head{margin-bottom:28px}
   .coaches{grid-template-columns:1fr;gap:28px}
-  .coach{display:grid;grid-template-columns:132px 1fr;gap:6px 16px;align-items:start}
+  .coach{display:grid;grid-template-columns:min(132px,calc(100vw - 2*var(--pad) - 176px)) 1fr;gap:6px 16px;align-items:start}  /* на 320–347 px фото чуть уже, иначе «лет тренерского стажа» даёт горизонтальную прокрутку */
   .coach .photo{grid-row:1/3}
   .coach .exp,.coach>div:last-child{grid-column:2}
   .coach .photo{clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),0 100%)}
@@ -361,7 +365,7 @@ footer a:hover{color:#fff}
   .club-links{gap:16px}
   .club-links .btn{width:auto}
   .phero{padding:44px var(--pad) 72px;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),0 100%)}
-  .phero h1{font-size:36px;line-height:1.02;margin-top:16px}
+  .phero h1{font-size:min(36px,calc((100vw - 2*var(--pad))/10));line-height:1.02;margin-top:16px}
   .phero p{font-size:15px;margin-top:16px}
   .cta-strip{padding:40px 0;gap:20px}
   .cta-strip h2{font-size:24px}
