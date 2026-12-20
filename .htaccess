@@ -5,12 +5,11 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 
-# www.sambo53.ru → sambo53.ru
-# Пока нет сертификата — на http. После выпуска Let's Encrypt заменить http:// на https://
+# www.sambo53.ru → https://sambo53.ru (сертификат Let's Encrypt выпущен 20.12.2026)
 RewriteCond %{HTTP_HOST} ^www\.sambo53\.ru$ [NC]
-RewriteRule ^(.*)$ http://sambo53.ru/$1 [R=301,L]
+RewriteRule ^(.*)$ https://sambo53.ru/$1 [R=301,L]
 
-# http → https. ВКЛЮЧАТЬ ТОЛЬКО ПОСЛЕ ВЫПУСКА СЕРТИФИКАТА (иначе сайт перестанет открываться):
-# убрать # у двух строк ниже и проверить curl -I http://sambo53.ru/
-# RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-# RewriteRule ^(.*)$ https://sambo53.ru/$1 [R=301,L]
+# http → https. Перед Apache у Рег.ру стоит nginx, поэтому проверяем и HTTPS, и X-Forwarded-Proto.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://sambo53.ru/$1 [R=301,L]
