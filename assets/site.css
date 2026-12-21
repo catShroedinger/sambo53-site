@@ -507,3 +507,5 @@ footer a:hover{color:#fff}
   .crow,.cal-lg .crow{grid-template-columns:200px 1fr;gap:8px 24px}
   .crow .lvl{grid-column:2;text-align:left}
 }
+/* Крупный телефон на 1101–1340 px не помещался в колонку и переносился («…-37-» / «07»): уменьшаем плавно, в одну строку */
+@media(min-width:1101px){#contacts .big,.c-list .v.big{font-size:min(56px,calc(4.7vw - 8px));white-space:nowrap}}
