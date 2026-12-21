@@ -494,3 +494,16 @@ footer a:hover{color:#fff}
   .photo.ini span{font-size:36px}
   .coach .cl{font-size:13px;margin-top:6px}
 }
+
+/* Планшет и телефон боком (641–1100): заголовок страницы и строки календаря не вылезают за правый край (21.12.2026) */
+@media(min-width:641px) and (max-width:1100px){
+  .phero h1{font-size:min(72px,calc((100vw - 2*var(--pad))/10))}
+  .arow{grid-template-columns:200px 1fr}
+}
+@media(min-width:641px) and (max-width:900px){
+  .req-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc-head,.doc-row{grid-template-columns:minmax(0,1fr) 100px 100px 150px;gap:16px}
+  .req-grid b{overflow-wrap:anywhere}
+  .crow,.cal-lg .crow{grid-template-columns:200px 1fr;gap:8px 24px}
+  .crow .lvl{grid-column:2;text-align:left}
+}
